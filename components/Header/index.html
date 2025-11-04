@@ -1,0 +1,18 @@
+<header class="header {{variant}}">
+  <div class="container">
+    <div class="header-content">
+      <div class="logo">
+        <a href="/">
+          <img src="{{logoPath}}" alt="{{siteName}}" />
+        </a>
+      </div>
+      <nav class="navigation">
+        <ul>
+          {{#each navigation}}
+          <li><a href="{{url}}">{{label}}</a></li>
+          {{/each}}
+        </ul>
+      </nav>
+    </div>
+  </div>
+</header>

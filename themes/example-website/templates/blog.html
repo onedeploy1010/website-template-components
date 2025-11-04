@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{page.title}}</title>
+  <meta name="description" content="{{page.metaDescription}}">
+  <meta name="keywords" content="{{seo.keywords}}">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="{{page.title}}">
+  <meta property="og:description" content="{{page.metaDescription}}">
+  <meta property="og:image" content="{{seo.ogImage}}">
+  <meta property="og:url" content="{{site.url}}/blog">
+  <meta property="og:type" content="website">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="{{seo.twitterCard}}">
+  <meta name="twitter:site" content="{{seo.twitterSite}}">
+  <meta name="twitter:title" content="{{page.title}}">
+  <meta name="twitter:description" content="{{page.metaDescription}}">
+  <meta name="twitter:image" content="{{seo.ogImage}}">
+
+  <!-- Favicon -->
+  <link rel="icon" href="{{site.favicon}}">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="/shared/css/reset.css">
+  <link rel="stylesheet" href="/shared/css/base.css">
+  <link rel="stylesheet" href="/assets/css/theme.css">
+
+  <style>
+    :root {
+      --primary-color: {{variables.primaryColor}};
+      --primary-color-dark: {{variables.primaryColorDark}};
+      --secondary-color: {{variables.secondaryColor}};
+      --background-color: {{variables.backgroundColor}};
+      --text-color: {{variables.textColor}};
+      --font-family: {{variables.fontFamily}};
+    }
+
+    body {
+      font-family: var(--font-family);
+      color: var(--text-color);
+      background: var(--background-color);
+    }
+  </style>
+</head>
+<body>
+  <!-- Header Component -->
+  {{component:Header}}
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="container">
+      <h1>Blog</h1>
+      <p>Explore our latest articles and insights</p>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main>
+    <!-- Blog List Component -->
+    {{component:BlogList}}
+  </main>
+
+  <!-- Footer Component -->
+  {{component:Footer}}
+
+  <!-- Scripts -->
+  <script src="/shared/js/main.js"></script>
+  <script src="/assets/js/theme.js"></script>
+</body>
+</html>

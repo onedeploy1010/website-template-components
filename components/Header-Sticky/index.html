@@ -1,0 +1,73 @@
+<!-- Header Component - Sticky Navigation with Mobile Menu -->
+<header class="header-sticky">
+  <nav class="header-nav">
+    <div class="header-container">
+      <!-- Logo -->
+      <a href="{{logoLink}}" class="header-logo">
+        <div class="header-logo-icon">
+          <span class="header-logo-text">{{logoText}}</span>
+        </div>
+        <span class="header-site-name">{{siteName}}</span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <div class="header-nav-desktop">
+        {{#each navItems}}
+        <a href="{{url}}" class="header-nav-link">{{label}}</a>
+        {{/each}}
+        {{#if ctaButton}}
+        <a href="{{ctaButton.url}}" class="header-cta-button">{{ctaButton.label}}</a>
+        {{/if}}
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button class="header-mobile-toggle" aria-label="Toggle menu">
+        <svg class="header-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path class="menu-open" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          <path class="menu-close" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" style="display: none;" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="header-mobile-menu" style="display: none;">
+      <div class="header-mobile-nav">
+        {{#each navItems}}
+        <a href="{{url}}" class="header-mobile-link">{{label}}</a>
+        {{/each}}
+        {{#if ctaButton}}
+        <a href="{{ctaButton.url}}" class="header-mobile-cta">{{ctaButton.label}}</a>
+        {{/if}}
+      </div>
+    </div>
+  </nav>
+</header>
+
+<script>
+// Mobile menu toggle
+document.addEventListener('DOMContentLoaded', function() {
+  const toggleBtn = document.querySelector('.header-mobile-toggle');
+  const mobileMenu = document.querySelector('.header-mobile-menu');
+  const menuOpen = document.querySelector('.menu-open');
+  const menuClose = document.querySelector('.menu-close');
+
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', function() {
+      const isOpen = mobileMenu.style.display !== 'none';
+      mobileMenu.style.display = isOpen ? 'none' : 'block';
+      menuOpen.style.display = isOpen ? 'block' : 'none';
+      menuClose.style.display = isOpen ? 'none' : 'block';
+    });
+  }
+
+  // Close mobile menu when clicking links
+  const mobileLinks = document.querySelectorAll('.header-mobile-link, .header-mobile-cta');
+  mobileLinks.forEach(link => {
+    link.addEventListener('click', function() {
+      mobileMenu.style.display = 'none';
+      menuOpen.style.display = 'block';
+      menuClose.style.display = 'none';
+    });
+  });
+});
+</script>

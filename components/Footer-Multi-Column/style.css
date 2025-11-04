@@ -1,0 +1,160 @@
+/* Footer - Multi-Column Footer with Links */
+
+.footer-multi-column {
+  background-color: var(--footer-bg, #111827);
+  color: var(--footer-text, #ffffff);
+  padding: 3rem 0;
+}
+
+.footer-container {
+  max-width: var(--container-max-width, 1200px);
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+/* Footer Grid */
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+@media (min-width: 768px) {
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .footer-grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+/* Footer Column */
+.footer-column {
+  /* Default column */
+}
+
+/* Brand Column */
+.footer-column-brand {
+  /* Brand specific styles */
+}
+
+@media (min-width: 1024px) {
+  .footer-column-brand {
+    grid-column: span 1;
+  }
+}
+
+/* Logo */
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.footer-logo-icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  background-color: var(--primary-color, #0088cc);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.footer-logo-text {
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+
+.footer-site-name {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+/* Description */
+.footer-description {
+  color: var(--footer-text-secondary, #9ca3af);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Column Title */
+.footer-column-title {
+  font-weight: 700;
+  font-size: 1.125rem;
+  margin-bottom: 1rem;
+  color: #ffffff;
+}
+
+/* Links */
+.footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-links li {
+  margin-bottom: 0.5rem;
+}
+
+.footer-link {
+  color: var(--footer-text-secondary, #9ca3af);
+  text-decoration: none;
+  font-size: 0.875rem;
+  transition: color 0.2s ease;
+  display: inline-block;
+}
+
+.footer-link:hover {
+  color: #ffffff;
+}
+
+/* Footer Bottom */
+.footer-bottom {
+  border-top: 1px solid var(--footer-border, #374151);
+  margin-top: 2rem;
+  padding-top: 2rem;
+  text-align: center;
+}
+
+.footer-copyright {
+  color: var(--footer-text-secondary, #9ca3af);
+  font-size: 0.875rem;
+  margin: 0;
+}
+
+.footer-sitemap-link {
+  color: var(--footer-text-secondary, #9ca3af);
+  text-decoration: none;
+  transition: color 0.2s ease;
+  margin-left: 0.5rem;
+}
+
+.footer-sitemap-link:hover {
+  color: #ffffff;
+}
+
+/* Variants */
+.footer-multi-column.footer-centered .footer-grid {
+  text-align: center;
+}
+
+.footer-multi-column.footer-centered .footer-logo {
+  justify-content: center;
+}
+
+.footer-multi-column.footer-compact {
+  padding: 2rem 0;
+}
+
+.footer-multi-column.footer-compact .footer-grid {
+  gap: 1.5rem;
+}

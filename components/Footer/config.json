@@ -1,0 +1,52 @@
+{
+  "name": "Footer",
+  "description": "Website footer with info, links and social media",
+  "variants": {
+    "default": {
+      "layout": "grid",
+      "description": "Multi-column grid layout"
+    },
+    "centered": {
+      "layout": "centered",
+      "description": "Single column centered layout"
+    }
+  },
+  "props": {
+    "siteName": {
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "type": "string",
+      "required": false
+    },
+    "year": {
+      "type": "number",
+      "required": false,
+      "default": 2024
+    },
+    "showLinks": {
+      "type": "boolean",
+      "default": true
+    },
+    "links": {
+      "type": "array",
+      "required": false,
+      "default": []
+    },
+    "showSocial": {
+      "type": "boolean",
+      "default": false
+    },
+    "socialLinks": {
+      "type": "array",
+      "required": false,
+      "default": []
+    },
+    "variant": {
+      "type": "string",
+      "default": "default",
+      "enum": ["default", "centered"]
+    }
+  }
+}

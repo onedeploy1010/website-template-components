@@ -1,0 +1,32 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+build/
+*.generated.html
+
+# Temporary files
+*.tmp
+*.temp
+.DS_Store
+Thumbs.db
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+npm-debug.log*
+
+# User uploaded files (exclude from git, backup separately)
+themes/*/assets/images/*
+!themes/example-website/
+
+# Keep example but ignore other website themes if needed
+# themes/*
+# !themes/example-website/

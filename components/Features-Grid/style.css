@@ -1,0 +1,132 @@
+/* Features - Grid Layout with Icons */
+
+.features-grid-section {
+  padding: 5rem 0;
+  background-color: var(--section-bg, #ffffff);
+}
+
+.features-container {
+  max-width: var(--container-max-width, 1200px);
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+/* Section Header */
+.features-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.features-title {
+  font-size: 2.25rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: var(--text-color, #1f2937);
+}
+
+.features-subtitle {
+  font-size: 1.25rem;
+  color: var(--text-color-secondary, #4b5563);
+  margin: 0;
+}
+
+/* Features Grid */
+.features-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  max-width: 80rem;
+  margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+  .features-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .features-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Feature Card */
+.feature-card {
+  background-color: var(--card-bg, #f9fafb);
+  padding: 1.5rem;
+  border-radius: 1rem;
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.feature-card:hover {
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  transform: translateY(-2px);
+}
+
+/* Feature Image */
+.feature-image-wrapper {
+  margin-bottom: 1rem;
+}
+
+.feature-image {
+  width: 100%;
+  height: 12rem;
+  object-fit: contain;
+}
+
+/* Feature Title */
+.feature-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  color: var(--text-color, #1f2937);
+  text-align: center;
+}
+
+/* Feature Description */
+.feature-description {
+  color: var(--text-color-secondary, #4b5563);
+  text-align: center;
+  line-height: 1.5;
+}
+
+.feature-description p {
+  margin: 0;
+  padding: 0;
+}
+
+.feature-description p + p {
+  margin-top: 0.25rem;
+}
+
+/* Variants */
+.features-grid-section.features-compact .features-grid {
+  gap: 1.5rem;
+}
+
+.features-grid-section.features-compact .feature-card {
+  padding: 1.25rem;
+}
+
+.features-grid-section.features-compact .feature-image {
+  height: 8rem;
+}
+
+/* Two Column Layout */
+.features-grid-section.features-two-col .features-grid {
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+  .features-grid-section.features-two-col .features-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Four Column Layout */
+@media (min-width: 1280px) {
+  .features-grid-section.features-four-col .features-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

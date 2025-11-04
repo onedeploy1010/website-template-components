@@ -1,0 +1,65 @@
+<section class="blog-list {{variant}}">
+  <div class="container">
+    {{#if title}}
+    <div class="section-header">
+      <h2>{{title}}</h2>
+      {{#if description}}
+      <p>{{description}}</p>
+      {{/if}}
+    </div>
+    {{/if}}
+
+    <div class="posts-grid">
+      {{#each posts}}
+      <article class="post-card">
+        {{#if image}}
+        <div class="post-image">
+          <a href="{{url}}">
+            <img src="{{image}}" alt="{{title}}" loading="lazy" />
+          </a>
+        </div>
+        {{/if}}
+
+        <div class="post-content">
+          {{#if category}}
+          <span class="post-category">{{category}}</span>
+          {{/if}}
+
+          <h3 class="post-title">
+            <a href="{{url}}">{{title}}</a>
+          </h3>
+
+          {{#if excerpt}}
+          <p class="post-excerpt">{{excerpt}}</p>
+          {{/if}}
+
+          <div class="post-meta">
+            {{#if date}}
+            <span class="post-date">{{date}}</span>
+            {{/if}}
+            {{#if readTime}}
+            <span class="post-read-time">{{readTime}} min read</span>
+            {{/if}}
+          </div>
+
+          <a href="{{url}}" class="read-more">Read More →</a>
+        </div>
+      </article>
+      {{/each}}
+    </div>
+
+    {{#if showPagination}}
+    <div class="pagination">
+      {{#if prevPage}}
+      <a href="{{prevPage}}" class="pagination-btn">&larr; Previous</a>
+      {{/if}}
+
+      <span class="pagination-info">Page {{currentPage}} of {{totalPages}}</span>
+
+      {{#if nextPage}}
+      <a href="{{nextPage}}" class="pagination-btn">Next &rarr;</a>
+      {{/if}}
+    </div>
+    {{/if}}
+  </div>
+</section>

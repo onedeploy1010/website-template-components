@@ -1,0 +1,192 @@
+{
+  "name": "Footer-Multi-Column",
+  "displayName": "Multi-Column Footer",
+  "description": "多列布局的页脚组件，支持品牌信息和多个链接分组",
+  "category": "footer",
+  "version": "1.0.0",
+  "author": "Templates",
+  "tags": ["footer", "multi-column", "links", "navigation", "responsive"],
+
+  "variants": {
+    "default": {
+      "name": "默认样式",
+      "description": "深色背景，5列网格布局"
+    },
+    "footer-centered": {
+      "name": "居中对齐",
+      "description": "所有内容居中对齐"
+    },
+    "footer-compact": {
+      "name": "紧凑布局",
+      "description": "更小的内边距"
+    }
+  },
+
+  "props": {
+    "logoText": {
+      "type": "string",
+      "required": true,
+      "default": "T",
+      "description": "Logo 文字"
+    },
+    "siteName": {
+      "type": "string",
+      "required": true,
+      "default": "网站名称",
+      "description": "网站名称"
+    },
+    "description": {
+      "type": "string",
+      "required": false,
+      "description": "公司/网站描述"
+    },
+    "linkColumns": {
+      "type": "array",
+      "required": true,
+      "description": "链接分组列表",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "required": true,
+            "description": "分组标题"
+          },
+          "links": {
+            "type": "array",
+            "required": true,
+            "description": "链接列表",
+            "items": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "required": true,
+                  "description": "链接文字"
+                },
+                "url": {
+                  "type": "string",
+                  "required": true,
+                  "description": "链接地址"
+                },
+                "external": {
+                  "type": "boolean",
+                  "required": false,
+                  "default": false,
+                  "description": "是否外部链接"
+                }
+              }
+            }
+          }
+        }
+      },
+      "default": []
+    },
+    "copyright": {
+      "type": "string",
+      "required": true,
+      "default": "Copyright@2025 网站名称 & All Rights Reserved.",
+      "description": "版权信息"
+    },
+    "showSitemap": {
+      "type": "boolean",
+      "required": false,
+      "default": true,
+      "description": "是否显示 sitemap 链接"
+    }
+  },
+
+  "cssVariables": {
+    "--footer-bg": {
+      "type": "color",
+      "default": "#111827",
+      "description": "页脚背景色"
+    },
+    "--footer-text": {
+      "type": "color",
+      "default": "#ffffff",
+      "description": "主要文字颜色"
+    },
+    "--footer-text-secondary": {
+      "type": "color",
+      "default": "#9ca3af",
+      "description": "次要文字颜色"
+    },
+    "--footer-border": {
+      "type": "color",
+      "default": "#374151",
+      "description": "分隔线颜色"
+    },
+    "--primary-color": {
+      "type": "color",
+      "default": "#0088cc",
+      "description": "主题色（Logo 背景）"
+    },
+    "--container-max-width": {
+      "type": "size",
+      "default": "1200px",
+      "description": "容器最大宽度"
+    }
+  },
+
+  "examples": [
+    {
+      "name": "Telegram 风格页脚",
+      "props": {
+        "logoText": "T",
+        "siteName": "Telegram",
+        "description": "Telegram中文版是一款功能丰富的即时通讯应用，提供端到端加密的私密聊天，支持创建大型群组和频道。",
+        "linkColumns": [
+          {
+            "title": "关于",
+            "links": [
+              { "label": "FQA", "url": "/faq" },
+              { "label": "Blog", "url": "/blog" }
+            ]
+          },
+          {
+            "title": "移动应用",
+            "links": [
+              { "label": "Android", "url": "/download" },
+              { "label": "iPhone/iPad", "url": "/download" },
+              { "label": "Mobile Web", "url": "https://web.telegram.org/k/", "external": true }
+            ]
+          },
+          {
+            "title": "桌面应用",
+            "links": [
+              { "label": "PC/Mac/Linux", "url": "/download" },
+              { "label": "macOS", "url": "https://telegram.org/dl/macos", "external": true },
+              { "label": "Web browser", "url": "https://web.telegram.org/a/", "external": true }
+            ]
+          },
+          {
+            "title": "开放平台",
+            "links": [
+              { "label": "API", "url": "https://core.telegram.org/api", "external": true },
+              { "label": "翻译", "url": "https://translations.telegram.org/", "external": true }
+            ]
+          }
+        ],
+        "copyright": "Copyright@2025 Telegram中文版 & All Rights Reserved.",
+        "showSitemap": true
+      }
+    }
+  ],
+
+  "responsive": {
+    "mobile": "单列布局",
+    "tablet": "双列布局",
+    "desktop": "5列布局"
+  },
+
+  "accessibility": {
+    "semantic": "使用语义化 HTML 标签",
+    "focus": "支持焦点样式",
+    "external-links": "外部链接包含 rel=\"noopener noreferrer\""
+  },
+
+  "dependencies": [],
+
+  "usage": "适用于企业网站、产品网站等需要多个链接分组的页脚场景"
+}

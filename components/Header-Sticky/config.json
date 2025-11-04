@@ -1,0 +1,173 @@
+{
+  "name": "Header-Sticky",
+  "displayName": "Sticky Header Navigation",
+  "description": "固定顶部导航栏，支持移动端菜单和 CTA 按钮",
+  "category": "navigation",
+  "version": "1.0.0",
+  "author": "Templates",
+  "tags": ["header", "navigation", "sticky", "mobile-menu", "responsive"],
+
+  "variants": {
+    "default": {
+      "name": "默认样式",
+      "description": "白色背景，固定顶部，带阴影"
+    }
+  },
+
+  "props": {
+    "logoLink": {
+      "type": "string",
+      "required": true,
+      "default": "/",
+      "description": "Logo 链接地址"
+    },
+    "logoText": {
+      "type": "string",
+      "required": true,
+      "default": "T",
+      "description": "Logo 文字（单字符）"
+    },
+    "siteName": {
+      "type": "string",
+      "required": true,
+      "default": "网站名称",
+      "description": "网站名称"
+    },
+    "navItems": {
+      "type": "array",
+      "required": true,
+      "description": "导航菜单项",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "required": true,
+            "description": "导航项文字"
+          },
+          "url": {
+            "type": "string",
+            "required": true,
+            "description": "导航项链接"
+          }
+        }
+      },
+      "default": [
+        { "label": "首页", "url": "/" },
+        { "label": "关于", "url": "/about" },
+        { "label": "博客", "url": "/blog" },
+        { "label": "联系", "url": "/contact" }
+      ]
+    },
+    "ctaButton": {
+      "type": "object",
+      "required": false,
+      "description": "CTA 按钮（可选）",
+      "properties": {
+        "label": {
+          "type": "string",
+          "required": true,
+          "description": "按钮文字"
+        },
+        "url": {
+          "type": "string",
+          "required": true,
+          "description": "按钮链接"
+        }
+      },
+      "default": {
+        "label": "开始使用",
+        "url": "/get-started"
+      }
+    }
+  },
+
+  "cssVariables": {
+    "--header-bg": {
+      "type": "color",
+      "default": "#ffffff",
+      "description": "导航栏背景色"
+    },
+    "--primary-color": {
+      "type": "color",
+      "default": "#0088cc",
+      "description": "主题色"
+    },
+    "--primary-color-dark": {
+      "type": "color",
+      "default": "#006699",
+      "description": "主题深色（hover）"
+    },
+    "--text-color": {
+      "type": "color",
+      "default": "#1f2937",
+      "description": "主要文字颜色"
+    },
+    "--text-color-secondary": {
+      "type": "color",
+      "default": "#4b5563",
+      "description": "次要文字颜色"
+    },
+    "--container-max-width": {
+      "type": "size",
+      "default": "1200px",
+      "description": "容器最大宽度"
+    }
+  },
+
+  "examples": [
+    {
+      "name": "基础导航",
+      "props": {
+        "logoLink": "/",
+        "logoText": "T",
+        "siteName": "Telegram",
+        "navItems": [
+          { "label": "首页", "url": "/" },
+          { "label": "FAQ", "url": "/faq" },
+          { "label": "博客", "url": "/blog" },
+          { "label": "下载", "url": "/download" }
+        ],
+        "ctaButton": {
+          "label": "开始安装",
+          "url": "/download"
+        }
+      }
+    },
+    {
+      "name": "企业网站",
+      "props": {
+        "logoLink": "/",
+        "logoText": "C",
+        "siteName": "公司名称",
+        "navItems": [
+          { "label": "首页", "url": "/" },
+          { "label": "产品", "url": "/products" },
+          { "label": "服务", "url": "/services" },
+          { "label": "关于我们", "url": "/about" },
+          { "label": "联系", "url": "/contact" }
+        ],
+        "ctaButton": {
+          "label": "免费试用",
+          "url": "/trial"
+        }
+      }
+    }
+  ],
+
+  "responsive": {
+    "mobile": "移动端显示汉堡菜单",
+    "tablet": "平板显示完整导航",
+    "desktop": "桌面显示完整导航和 CTA 按钮"
+  },
+
+  "accessibility": {
+    "aria-label": "使用 aria-label 标记菜单按钮",
+    "keyboard": "支持键盘导航",
+    "focus": "支持焦点样式"
+  },
+
+  "dependencies": [],
+
+  "usage": "适用于需要固定顶部导航的网站，支持移动端响应式和 CTA 按钮"
+}

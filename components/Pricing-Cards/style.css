@@ -1,0 +1,188 @@
+/* Pricing - Pricing Cards with Plans */
+
+.pricing-section {
+  padding: 5rem 0;
+  background-color: var(--section-bg, #f9fafb);
+}
+
+.pricing-container {
+  max-width: var(--container-max-width, 1200px);
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+/* Section Header */
+.pricing-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.pricing-title {
+  font-size: 2.25rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: var(--text-color, #1f2937);
+}
+
+.pricing-subtitle {
+  font-size: 1.25rem;
+  color: var(--text-color-secondary, #4b5563);
+  margin: 0;
+}
+
+/* Pricing Grid */
+.pricing-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  max-width: 72rem;
+  margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+  .pricing-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .pricing-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Pricing Card */
+.pricing-card {
+  background-color: #ffffff;
+  border-radius: 1rem;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  padding: 2rem;
+  position: relative;
+  transition: transform 0.3s ease;
+}
+
+.pricing-card:hover {
+  transform: translateY(-4px);
+}
+
+/* Popular Card */
+.pricing-card-popular {
+  border: 4px solid var(--primary-color, #0088cc);
+  transform: scale(1.05);
+}
+
+@media (min-width: 1024px) {
+  .pricing-card-popular {
+    transform: scale(1.05);
+  }
+}
+
+.pricing-card-popular:hover {
+  transform: scale(1.05) translateY(-4px);
+}
+
+/* Popular Badge */
+.pricing-badge {
+  background-color: var(--primary-color, #0088cc);
+  color: #ffffff;
+  font-size: 0.875rem;
+  font-weight: 700;
+  padding: 0.25rem 1rem;
+  border-radius: 9999px;
+  display: inline-block;
+  margin-bottom: 1rem;
+}
+
+/* Plan Name */
+.pricing-plan-name {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  color: var(--text-color, #1f2937);
+}
+
+/* Price */
+.pricing-price-wrapper {
+  margin-bottom: 1.5rem;
+}
+
+.pricing-price {
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: var(--text-color, #1f2937);
+}
+
+.pricing-period {
+  color: var(--text-color-secondary, #4b5563);
+  font-size: 1rem;
+}
+
+/* Features List */
+.pricing-features {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 2rem 0;
+}
+
+.pricing-feature-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.pricing-checkmark {
+  width: 1.5rem;
+  height: 1.5rem;
+  color: var(--success-color, #10b981);
+  flex-shrink: 0;
+}
+
+.pricing-feature-item span {
+  color: var(--text-color-secondary, #374151);
+  line-height: 1.5;
+}
+
+/* CTA Button */
+.pricing-button {
+  width: 100%;
+  padding: 0.75rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  border: none;
+  cursor: pointer;
+  background-color: var(--button-bg, #f3f4f6);
+  color: var(--button-text, #1f2937);
+}
+
+.pricing-button:hover {
+  background-color: var(--button-bg-hover, #e5e7eb);
+}
+
+.pricing-button-popular {
+  background-color: var(--primary-color, #0088cc);
+  color: #ffffff;
+}
+
+.pricing-button-popular:hover {
+  background-color: var(--primary-color-dark, #006699);
+}
+
+/* Two Column Layout Variant */
+.pricing-section.pricing-two-col .pricing-grid {
+  max-width: 56rem;
+}
+
+@media (min-width: 1024px) {
+  .pricing-section.pricing-two-col .pricing-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Four Column Layout Variant */
+@media (min-width: 1280px) {
+  .pricing-section.pricing-four-col .pricing-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

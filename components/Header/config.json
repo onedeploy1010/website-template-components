@@ -1,0 +1,38 @@
+{
+  "name": "Header",
+  "description": "Website header with logo and navigation",
+  "variants": {
+    "default": {
+      "layout": "horizontal",
+      "description": "Standard horizontal layout"
+    },
+    "centered": {
+      "layout": "vertical",
+      "description": "Centered layout with vertical navigation"
+    }
+  },
+  "props": {
+    "logoPath": {
+      "type": "string",
+      "required": true,
+      "description": "Path to logo image"
+    },
+    "siteName": {
+      "type": "string",
+      "required": true,
+      "description": "Website name for alt text"
+    },
+    "navigation": {
+      "type": "array",
+      "required": false,
+      "default": [],
+      "description": "Array of navigation items {label, url}"
+    },
+    "variant": {
+      "type": "string",
+      "required": false,
+      "default": "default",
+      "enum": ["default", "centered"]
+    }
+  }
+}

@@ -1,0 +1,45 @@
+<!-- Footer Component - Multi-Column Footer with Links -->
+<footer class="footer-multi-column">
+  <div class="footer-container">
+    <div class="footer-grid">
+      <!-- Company Info -->
+      <div class="footer-column footer-column-brand">
+        <div class="footer-logo">
+          <div class="footer-logo-icon">
+            <span class="footer-logo-text">{{logoText}}</span>
+          </div>
+          <span class="footer-site-name">{{siteName}}</span>
+        </div>
+        {{#if description}}
+        <p class="footer-description">{{description}}</p>
+        {{/if}}
+      </div>
+
+      <!-- Link Columns -->
+      {{#each linkColumns}}
+      <div class="footer-column">
+        <h4 class="footer-column-title">{{title}}</h4>
+        <ul class="footer-links">
+          {{#each links}}
+          <li>
+            <a href="{{url}}" class="footer-link" {{#if external}}target="_blank" rel="noopener noreferrer"{{/if}}>
+              {{label}}
+            </a>
+          </li>
+          {{/each}}
+        </ul>
+      </div>
+      {{/each}}
+    </div>
+
+    <!-- Footer Bottom -->
+    <div class="footer-bottom">
+      <p class="footer-copyright">
+        {{copyright}}
+        {{#if showSitemap}}
+        <a href="/sitemap.xml" class="footer-sitemap-link">SITEMAP</a>
+        {{/if}}
+      </p>
+    </div>
+  </div>
+</footer>

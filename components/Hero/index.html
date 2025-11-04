@@ -1,0 +1,23 @@
+<section class="hero {{variant}}">
+  {{#if backgroundImage}}
+  <div class="hero-background" style="background-image: url('{{backgroundImage}}');"></div>
+  {{/if}}
+
+  <div class="container">
+    <div class="hero-content">
+      <h1 class="hero-title">{{title}}</h1>
+
+      {{#if subtitle}}
+      <p class="hero-subtitle">{{subtitle}}</p>
+      {{/if}}
+
+      {{#if cta}}
+      <div class="hero-cta">
+        {{#each cta}}
+        <a href="{{url}}" class="btn {{style}}">{{text}}</a>
+        {{/each}}
+      </div>
+      {{/if}}
+    </div>
+  </div>
+</section>

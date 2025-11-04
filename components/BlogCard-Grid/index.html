@@ -1,0 +1,62 @@
+<!-- BlogCard Component - Blog Card Grid Layout -->
+<section class="blogcard-section">
+  <div class="blogcard-container">
+    <!-- Section Header -->
+    {{#if sectionTitle}}
+    <div class="blogcard-header">
+      <h2 class="blogcard-section-title">{{sectionTitle}}</h2>
+      {{#if sectionSubtitle}}
+      <p class="blogcard-section-subtitle">{{sectionSubtitle}}</p>
+      {{/if}}
+    </div>
+    {{/if}}
+
+    <!-- Blog Cards Grid -->
+    <div class="blogcard-grid">
+      {{#each posts}}
+      <a href="{{url}}" class="blogcard">
+        <!-- Card Image -->
+        {{#if image}}
+        <div class="blogcard-image-wrapper">
+          <img
+            src="{{image}}"
+            alt="{{title}}"
+            class="blogcard-image"
+          />
+        </div>
+        {{/if}}
+
+        <!-- Card Content -->
+        <div class="blogcard-content">
+          <!-- Title -->
+          <h3 class="blogcard-title">{{title}}</h3>
+
+          <!-- Excerpt -->
+          {{#if excerpt}}
+          <p class="blogcard-excerpt">{{excerpt}}</p>
+          {{/if}}
+
+          <!-- Meta -->
+          <div class="blogcard-meta">
+            {{#if date}}
+            <span class="blogcard-date">{{date}}</span>
+            {{/if}}
+            {{#if category}}
+            <span class="blogcard-category">{{category}}</span>
+            {{/if}}
+          </div>
+        </div>
+      </a>
+      {{/each}}
+    </div>
+
+    <!-- View All Button -->
+    {{#if viewAllButton}}
+    <div class="blogcard-footer">
+      <a href="{{viewAllButton.url}}" class="blogcard-view-all">
+        {{viewAllButton.label}}
+      </a>
+    </div>
+    {{/if}}
+  </div>
+</section>

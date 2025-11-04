@@ -1,0 +1,213 @@
+{
+  "name": "Pricing-Cards",
+  "displayName": "Pricing Cards Section",
+  "description": "价格卡片展示组件，支持多个套餐对比和热门标记",
+  "category": "pricing",
+  "version": "1.0.0",
+  "author": "Templates",
+  "tags": ["pricing", "plans", "subscription", "cards", "cta"],
+
+  "variants": {
+    "default": {
+      "name": "默认三列",
+      "description": "默认三列网格布局"
+    },
+    "pricing-two-col": {
+      "name": "两列布局",
+      "description": "最多显示两列"
+    },
+    "pricing-four-col": {
+      "name": "四列布局",
+      "description": "大屏显示四列"
+    }
+  },
+
+  "props": {
+    "sectionTitle": {
+      "type": "string",
+      "required": true,
+      "default": "价格方案",
+      "description": "区域标题"
+    },
+    "sectionSubtitle": {
+      "type": "string",
+      "required": false,
+      "description": "区域副标题（可选）"
+    },
+    "plans": {
+      "type": "array",
+      "required": true,
+      "description": "价格方案列表",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "required": true,
+            "description": "方案名称"
+          },
+          "price": {
+            "type": "string",
+            "required": true,
+            "description": "价格"
+          },
+          "period": {
+            "type": "string",
+            "required": false,
+            "description": "计费周期"
+          },
+          "features": {
+            "type": "array",
+            "required": true,
+            "description": "功能列表"
+          },
+          "popular": {
+            "type": "boolean",
+            "required": false,
+            "default": false,
+            "description": "是否为热门方案"
+          },
+          "popularLabel": {
+            "type": "string",
+            "required": false,
+            "default": "最受欢迎",
+            "description": "热门标签文字"
+          },
+          "buttonText": {
+            "type": "string",
+            "required": false,
+            "default": "立即购买",
+            "description": "按钮文字"
+          }
+        }
+      },
+      "default": []
+    }
+  },
+
+  "cssVariables": {
+    "--section-bg": {
+      "type": "color",
+      "default": "#f9fafb",
+      "description": "区域背景色"
+    },
+    "--primary-color": {
+      "type": "color",
+      "default": "#0088cc",
+      "description": "主题色"
+    },
+    "--primary-color-dark": {
+      "type": "color",
+      "default": "#006699",
+      "description": "主题深色（hover）"
+    },
+    "--text-color": {
+      "type": "color",
+      "default": "#1f2937",
+      "description": "主要文字颜色"
+    },
+    "--text-color-secondary": {
+      "type": "color",
+      "default": "#4b5563",
+      "description": "次要文字颜色"
+    },
+    "--success-color": {
+      "type": "color",
+      "default": "#10b981",
+      "description": "勾选图标颜色"
+    },
+    "--button-bg": {
+      "type": "color",
+      "default": "#f3f4f6",
+      "description": "按钮背景色"
+    },
+    "--button-bg-hover": {
+      "type": "color",
+      "default": "#e5e7eb",
+      "description": "按钮 hover 背景色"
+    },
+    "--button-text": {
+      "type": "color",
+      "default": "#1f2937",
+      "description": "按钮文字颜色"
+    },
+    "--container-max-width": {
+      "type": "size",
+      "default": "1200px",
+      "description": "容器最大宽度"
+    }
+  },
+
+  "examples": [
+    {
+      "name": "三档价格方案",
+      "props": {
+        "sectionTitle": "价格方案",
+        "sectionSubtitle": "选择最适合您的服务套餐",
+        "plans": [
+          {
+            "name": "基础版",
+            "price": "￥999",
+            "period": "/月",
+            "features": [
+              "1000+ 真实订阅者",
+              "基础数据分析",
+              "7x24 客户支持",
+              "内容发布建议"
+            ],
+            "popular": false,
+            "buttonText": "立即购买"
+          },
+          {
+            "name": "专业版",
+            "price": "￥2999",
+            "period": "/月",
+            "features": [
+              "5000+ 真实订阅者",
+              "高级数据分析",
+              "优先客户支持",
+              "专业内容策划",
+              "社群管理服务",
+              "定制化推广方案"
+            ],
+            "popular": true,
+            "popularLabel": "最受欢迎",
+            "buttonText": "立即购买"
+          },
+          {
+            "name": "企业版",
+            "price": "定制",
+            "period": "",
+            "features": [
+              "无限订阅者增长",
+              "全方位数据分析",
+              "专属客户经理",
+              "完整内容营销",
+              "全面社群运营",
+              "定制化解决方案",
+              "多频道管理"
+            ],
+            "popular": false,
+            "buttonText": "联系我们"
+          }
+        ]
+      }
+    }
+  ],
+
+  "responsive": {
+    "mobile": "单列布局",
+    "tablet": "双列布局",
+    "desktop": "三列布局（默认）"
+  },
+
+  "accessibility": {
+    "semantic": "使用语义化 HTML 标签",
+    "focus": "支持焦点样式",
+    "keyboard": "支持键盘导航"
+  },
+
+  "dependencies": [],
+
+  "usage": "适用于 SaaS 产品、订阅服务、会员套餐等价格展示场景"
+}

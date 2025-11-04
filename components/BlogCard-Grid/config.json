@@ -1,0 +1,199 @@
+{
+  "name": "BlogCard-Grid",
+  "displayName": "Blog Card Grid",
+  "description": "博客卡片网格布局组件，支持图片、标题、摘要和元信息",
+  "category": "blog",
+  "version": "1.0.0",
+  "author": "Templates",
+  "tags": ["blog", "cards", "grid", "posts", "articles", "responsive"],
+
+  "variants": {
+    "default": {
+      "name": "默认三列",
+      "description": "默认三列网格布局"
+    },
+    "blogcard-compact": {
+      "name": "紧凑布局",
+      "description": "更小的间距和内边距"
+    },
+    "blogcard-two-col": {
+      "name": "两列布局",
+      "description": "最多显示两列"
+    },
+    "blogcard-four-col": {
+      "name": "四列布局",
+      "description": "大屏显示四列"
+    },
+    "blogcard-list": {
+      "name": "列表布局",
+      "description": "横向列表布局"
+    }
+  },
+
+  "props": {
+    "sectionTitle": {
+      "type": "string",
+      "required": false,
+      "description": "区域标题（可选）"
+    },
+    "sectionSubtitle": {
+      "type": "string",
+      "required": false,
+      "description": "区域副标题（可选）"
+    },
+    "posts": {
+      "type": "array",
+      "required": true,
+      "description": "博客文章列表",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "required": true,
+            "description": "文章标题"
+          },
+          "url": {
+            "type": "string",
+            "required": true,
+            "description": "文章链接"
+          },
+          "image": {
+            "type": "string",
+            "required": false,
+            "description": "封面图片"
+          },
+          "excerpt": {
+            "type": "string",
+            "required": false,
+            "description": "文章摘要"
+          },
+          "date": {
+            "type": "string",
+            "required": false,
+            "description": "发布日期"
+          },
+          "category": {
+            "type": "string",
+            "required": false,
+            "description": "文章分类"
+          }
+        }
+      },
+      "default": []
+    },
+    "viewAllButton": {
+      "type": "object",
+      "required": false,
+      "description": "查看全部按钮（可选）",
+      "properties": {
+        "label": {
+          "type": "string",
+          "required": true,
+          "description": "按钮文字"
+        },
+        "url": {
+          "type": "string",
+          "required": true,
+          "description": "按钮链接"
+        }
+      }
+    }
+  },
+
+  "cssVariables": {
+    "--section-bg": {
+      "type": "color",
+      "default": "#f9fafb",
+      "description": "区域背景色"
+    },
+    "--primary-color": {
+      "type": "color",
+      "default": "#0088cc",
+      "description": "主题色"
+    },
+    "--primary-color-dark": {
+      "type": "color",
+      "default": "#006699",
+      "description": "主题深色（hover）"
+    },
+    "--text-color": {
+      "type": "color",
+      "default": "#1f2937",
+      "description": "主要文字颜色"
+    },
+    "--text-color-secondary": {
+      "type": "color",
+      "default": "#4b5563",
+      "description": "次要文字颜色"
+    },
+    "--text-color-muted": {
+      "type": "color",
+      "default": "#6b7280",
+      "description": "弱化文字颜色"
+    },
+    "--image-placeholder-bg": {
+      "type": "color",
+      "default": "#e5e7eb",
+      "description": "图片占位背景色"
+    },
+    "--container-max-width": {
+      "type": "size",
+      "default": "1200px",
+      "description": "容器最大宽度"
+    }
+  },
+
+  "examples": [
+    {
+      "name": "Telegram 最新消息",
+      "props": {
+        "sectionTitle": "Telegram最新消息",
+        "posts": [
+          {
+            "title": "什么是 电报（Telegram） 中文版？",
+            "excerpt": "Telegram中文版是指支持中文界面和功能的Telegram应用版本，允许用户…",
+            "date": "2025-08-07",
+            "image": "/blog1.jpg",
+            "url": "/blog/1"
+          },
+          {
+            "title": "电报（Telegram）怎么设置免打扰？",
+            "excerpt": "在Telegram中设置免打扰，打开目标聊天或群组，点击右上角联系人/群组名称，…",
+            "date": "2025-08-06",
+            "image": "/blog2.jpg",
+            "url": "/blog/2"
+          },
+          {
+            "title": "Telegram移动端如何开启画中画模式？",
+            "excerpt": "在Telegram移动端，您可以通过播放视频→点击画中画图标或在系统设置中为Te…",
+            "date": "2025-08-05",
+            "image": "/blog3.jpg",
+            "url": "/blog/3"
+          }
+        ],
+        "viewAllButton": {
+          "label": "查看全部文章",
+          "url": "/blog"
+        }
+      }
+    }
+  ],
+
+  "responsive": {
+    "mobile": "单列布局",
+    "tablet": "双列布局",
+    "desktop": "三列布局（默认）"
+  },
+
+  "accessibility": {
+    "alt-text": "所有图片包含 alt 属性",
+    "semantic": "使用语义化 HTML 标签",
+    "focus": "支持焦点样式",
+    "line-clamp": "使用 -webkit-line-clamp 限制文本行数"
+  },
+
+  "dependencies": [],
+
+  "usage": "适用于博客首页、博客列表页、文章推荐等场景"
+}

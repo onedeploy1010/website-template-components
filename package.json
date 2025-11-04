@@ -1,0 +1,13 @@
+{
+  "name": "@repo/templates",
+  "version": "0.1.0",
+  "description": "HTML templates and assets for SEO websites",
+  "main": "index.js",
+  "scripts": {
+    "validate": "node scripts/validate.js",
+    "build": "node scripts/build.js"
+  },
+  "keywords": ["templates", "html", "themes"],
+  "author": "",
+  "license": "MIT"
+}

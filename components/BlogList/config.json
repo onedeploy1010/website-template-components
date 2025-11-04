@@ -1,0 +1,58 @@
+{
+  "name": "BlogList",
+  "description": "Blog posts grid/list display",
+  "variants": {
+    "grid": {
+      "layout": "grid",
+      "description": "Multi-column grid layout"
+    },
+    "list": {
+      "layout": "list",
+      "description": "Single column list layout"
+    },
+    "compact": {
+      "layout": "grid",
+      "description": "Compact grid layout with smaller cards"
+    }
+  },
+  "props": {
+    "title": {
+      "type": "string",
+      "required": false
+    },
+    "description": {
+      "type": "string",
+      "required": false
+    },
+    "posts": {
+      "type": "array",
+      "required": true,
+      "description": "Array of post objects {title, url, image, excerpt, category, date, readTime}"
+    },
+    "showPagination": {
+      "type": "boolean",
+      "default": false
+    },
+    "currentPage": {
+      "type": "number",
+      "required": false
+    },
+    "totalPages": {
+      "type": "number",
+      "required": false
+    },
+    "prevPage": {
+      "type": "string",
+      "required": false
+    },
+    "nextPage": {
+      "type": "string",
+      "required": false
+    },
+    "variant": {
+      "type": "string",
+      "default": "grid",
+      "enum": ["grid", "list", "compact"]
+    }
+  }
+}

@@ -1,0 +1,78 @@
+<!-- Hero Component - Download Hero with Platform Cards -->
+
+<!-- App Info Section -->
+<section class="hero-download-info">
+  <div class="hero-container">
+    <div class="hero-content-centered">
+      <!-- App Icon -->
+      {{#if appIcon}}
+      <div class="hero-icon-wrapper">
+        {{#if appIcon.svg}}
+        {{{appIcon.svg}}}
+        {{else}}
+        <img src="{{appIcon.src}}" alt="{{appIcon.alt}}" class="hero-icon-image" />
+        {{/if}}
+      </div>
+      {{/if}}
+
+      <h1 class="hero-title">{{title}}</h1>
+      <p class="hero-subtitle">{{subtitle}}</p>
+    </div>
+  </div>
+</section>
+
+<!-- Desktop Download Section -->
+{{#if desktopDownload}}
+<section class="hero-download-section hero-bg-light">
+  <div class="hero-container">
+    <a href="{{desktopDownload.url}}" class="hero-download-card">
+      <div class="hero-card-content">
+        {{#if desktopDownload.image}}
+        <img
+          src="{{desktopDownload.image}}"
+          alt="{{desktopDownload.title}}"
+          class="hero-card-image"
+        />
+        {{/if}}
+        <div class="hero-card-title-wrapper">
+          {{#if desktopDownload.icon}}
+          {{{desktopDownload.icon}}}
+          {{/if}}
+          <h2 class="hero-card-title">{{desktopDownload.title}}</h2>
+        </div>
+      </div>
+    </a>
+  </div>
+</section>
+{{/if}}
+
+<!-- Mobile Download Section -->
+{{#if mobileDownloads}}
+<section class="hero-download-section hero-bg-white">
+  <div class="hero-container">
+    <div class="hero-download-grid">
+      {{#each mobileDownloads}}
+      <a href="{{url}}" class="hero-download-card">
+        <div class="hero-card-content">
+          {{#if image}}
+          <div class="hero-card-image-wrapper">
+            <img
+              src="{{image}}"
+              alt="{{title}}"
+              class="hero-card-mobile-image"
+            />
+          </div>
+          {{/if}}
+          <div class="hero-card-title-wrapper">
+            {{#if icon}}
+            {{{icon}}}
+            {{/if}}
+            <h2 class="hero-card-title-mobile">{{title}}</h2>
+          </div>
+        </div>
+      </a>
+      {{/each}}
+    </div>
+  </div>
+</section>
+{{/if}}

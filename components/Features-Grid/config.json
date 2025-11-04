@@ -1,0 +1,194 @@
+{
+  "name": "Features-Grid",
+  "displayName": "Features Grid Section",
+  "description": "网格布局的特性展示区域，支持多列布局和图片/图标",
+  "category": "features",
+  "version": "1.0.0",
+  "author": "Templates",
+  "tags": ["features", "grid", "services", "benefits", "responsive"],
+
+  "variants": {
+    "default": {
+      "name": "默认三列",
+      "description": "默认三列网格布局"
+    },
+    "features-compact": {
+      "name": "紧凑布局",
+      "description": "更小的间距和卡片内边距"
+    },
+    "features-two-col": {
+      "name": "两列布局",
+      "description": "最多显示两列"
+    },
+    "features-four-col": {
+      "name": "四列布局",
+      "description": "大屏显示四列"
+    }
+  },
+
+  "props": {
+    "sectionTitle": {
+      "type": "string",
+      "required": true,
+      "default": "我们的特性",
+      "description": "区域标题"
+    },
+    "sectionSubtitle": {
+      "type": "string",
+      "required": false,
+      "description": "区域副标题（可选）"
+    },
+    "features": {
+      "type": "array",
+      "required": true,
+      "description": "特性列表",
+      "items": {
+        "type": "object",
+        "properties": {
+          "image": {
+            "type": "string",
+            "required": false,
+            "description": "特性图片/图标"
+          },
+          "title": {
+            "type": "string",
+            "required": true,
+            "description": "特性标题"
+          },
+          "description": {
+            "type": ["string", "array"],
+            "required": true,
+            "description": "特性描述（字符串或数组）"
+          }
+        }
+      },
+      "default": []
+    }
+  },
+
+  "cssVariables": {
+    "--section-bg": {
+      "type": "color",
+      "default": "#ffffff",
+      "description": "区域背景色"
+    },
+    "--card-bg": {
+      "type": "color",
+      "default": "#f9fafb",
+      "description": "卡片背景色"
+    },
+    "--text-color": {
+      "type": "color",
+      "default": "#1f2937",
+      "description": "主要文字颜色"
+    },
+    "--text-color-secondary": {
+      "type": "color",
+      "default": "#4b5563",
+      "description": "次要文字颜色"
+    },
+    "--container-max-width": {
+      "type": "size",
+      "default": "1200px",
+      "description": "容器最大宽度"
+    }
+  },
+
+  "examples": [
+    {
+      "name": "Telegram 特性展示",
+      "props": {
+        "sectionTitle": "什么是Telegram中文版",
+        "features": [
+          {
+            "image": "/1.gif",
+            "title": "简单",
+            "description": ["Telegram是如此简单", "你已经知道如何使用它了。"]
+          },
+          {
+            "image": "/2.gif",
+            "title": "私密",
+            "description": ["电报中文版消息经过严格加密", "可以随时自毁。"]
+          },
+          {
+            "image": "/3.gif",
+            "title": "同步",
+            "description": ["TG下载支持从所有平台设备", "对聊天记录访问。"]
+          },
+          {
+            "image": "/4.gif",
+            "title": "快速",
+            "description": ["TG中文版比其他同行软件", "更快捷的传递消息。"]
+          },
+          {
+            "image": "/5.gif",
+            "title": "强大",
+            "description": ["电报官网对所有类型", "文件和消息大小无限制。"]
+          },
+          {
+            "image": "/6.gif",
+            "title": "开放",
+            "description": ["Telegram免费提供开放", "API和源代码进行开发。"]
+          },
+          {
+            "image": "/7.gif",
+            "title": "安全",
+            "description": ["电报对所有类型", "文件和消息大小无限制。"]
+          },
+          {
+            "image": "/8.gif",
+            "title": "社交",
+            "description": ["Telegram官网可以隔离黑客攻击", "保护信息和邮件安全。"]
+          },
+          {
+            "image": "/9.gif",
+            "title": "趣味",
+            "description": ["电报中文可以发掘兴趣", "入开放、多元的平台。"]
+          }
+        ]
+      }
+    },
+    {
+      "name": "产品特性（4列）",
+      "variant": "features-four-col",
+      "props": {
+        "sectionTitle": "为什么选择我们",
+        "sectionSubtitle": "专业、可靠、高效的服务",
+        "features": [
+          {
+            "title": "快速增长",
+            "description": "利用专业的推广渠道和策略，帮助您的频道快速获得订阅者"
+          },
+          {
+            "title": "真实用户",
+            "description": "所有会员都是真实活跃用户，保证高质量的互动和转化"
+          },
+          {
+            "title": "数据透明",
+            "description": "提供详细的数据报告，让您随时掌握推广效果"
+          },
+          {
+            "title": "安全保障",
+            "description": "严格遵守 Telegram 规则，保证账号安全"
+          }
+        ]
+      }
+    }
+  ],
+
+  "responsive": {
+    "mobile": "单列布局",
+    "tablet": "双列布局",
+    "desktop": "三列布局（默认）或四列（变体）"
+  },
+
+  "accessibility": {
+    "alt-text": "所有图片包含 alt 属性",
+    "semantic": "使用语义化 HTML 标签",
+    "focus": "支持焦点样式"
+  },
+
+  "dependencies": [],
+
+  "usage": "适用于展示产品特性、服务优势、功能亮点等场景"
+}

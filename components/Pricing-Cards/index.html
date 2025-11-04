@@ -1,0 +1,52 @@
+<!-- Pricing Component - Pricing Cards with Plans -->
+<section class="pricing-section">
+  <div class="pricing-container">
+    <!-- Section Header -->
+    <div class="pricing-header">
+      <h2 class="pricing-title">{{sectionTitle}}</h2>
+      {{#if sectionSubtitle}}
+      <p class="pricing-subtitle">{{sectionSubtitle}}</p>
+      {{/if}}
+    </div>
+
+    <!-- Pricing Grid -->
+    <div class="pricing-grid">
+      {{#each plans}}
+      <div class="pricing-card {{#if popular}}pricing-card-popular{{/if}}">
+        <!-- Popular Badge -->
+        {{#if popular}}
+        <div class="pricing-badge">{{popularLabel}}</div>
+        {{/if}}
+
+        <!-- Plan Name -->
+        <h3 class="pricing-plan-name">{{name}}</h3>
+
+        <!-- Price -->
+        <div class="pricing-price-wrapper">
+          <span class="pricing-price">{{price}}</span>
+          {{#if period}}
+          <span class="pricing-period">{{period}}</span>
+          {{/if}}
+        </div>
+
+        <!-- Features List -->
+        <ul class="pricing-features">
+          {{#each features}}
+          <li class="pricing-feature-item">
+            <svg class="pricing-checkmark" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+            </svg>
+            <span>{{this}}</span>
+          </li>
+          {{/each}}
+        </ul>
+
+        <!-- CTA Button -->
+        <button class="pricing-button {{#if popular}}pricing-button-popular{{/if}}">
+          {{buttonText}}
+        </button>
+      </div>
+      {{/each}}
+    </div>
+  </div>
+</section>

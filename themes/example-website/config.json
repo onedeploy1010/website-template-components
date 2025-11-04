@@ -1,0 +1,103 @@
+{
+  "name": "Example Website Theme",
+  "version": "1.0.0",
+  "description": "A clean and modern blog template",
+  "author": "Your Name",
+  "variables": {
+    "primaryColor": "#3B82F6",
+    "primaryColorDark": "#2563EB",
+    "secondaryColor": "#8B5CF6",
+    "backgroundColor": "#FFFFFF",
+    "textColor": "#111827",
+    "fontFamily": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+  },
+  "site": {
+    "name": "Example Blog",
+    "description": "A blog about web development and technology",
+    "url": "https://example.com",
+    "logo": "/assets/images/logo.png",
+    "favicon": "/assets/images/favicon.ico"
+  },
+  "components": {
+    "Header": {
+      "variant": "default",
+      "props": {
+        "logoPath": "/assets/images/logo.png",
+        "siteName": "Example Blog",
+        "navigation": [
+          { "label": "Home", "url": "/" },
+          { "label": "Blog", "url": "/blog" },
+          { "label": "About", "url": "/about" },
+          { "label": "Contact", "url": "/contact" }
+        ]
+      }
+    },
+    "Footer": {
+      "variant": "default",
+      "props": {
+        "siteName": "Example Blog",
+        "description": "Sharing knowledge about web development and technology",
+        "year": 2024,
+        "showLinks": true,
+        "links": [
+          { "label": "Privacy Policy", "url": "/privacy" },
+          { "label": "Terms of Service", "url": "/terms" },
+          { "label": "Contact", "url": "/contact" }
+        ],
+        "showSocial": true,
+        "socialLinks": [
+          { "platform": "Twitter", "url": "https://twitter.com/example", "icon": "/shared/images/twitter.svg" },
+          { "platform": "GitHub", "url": "https://github.com/example", "icon": "/shared/images/github.svg" }
+        ]
+      }
+    },
+    "Hero": {
+      "variant": "default",
+      "props": {
+        "title": "Welcome to Example Blog",
+        "subtitle": "Discover insights about web development, technology, and more",
+        "backgroundImage": "/assets/images/hero-bg.jpg",
+        "cta": [
+          { "text": "Read Latest Posts", "url": "/blog", "style": "primary" },
+          { "text": "Learn More", "url": "/about", "style": "secondary" }
+        ]
+      }
+    },
+    "BlogList": {
+      "variant": "grid",
+      "props": {
+        "title": "Latest Posts",
+        "description": "Read our latest articles and tutorials"
+      }
+    }
+  },
+  "pages": {
+    "index": {
+      "template": "index.html",
+      "title": "Home - Example Blog",
+      "metaDescription": "Welcome to Example Blog - Insights about web development and technology",
+      "components": ["Header", "Hero", "BlogList", "Footer"]
+    },
+    "blog": {
+      "template": "blog.html",
+      "title": "Blog - Example Blog",
+      "metaDescription": "Browse all our blog posts about web development and technology",
+      "components": ["Header", "BlogList", "Footer"]
+    },
+    "post": {
+      "template": "post.html",
+      "title": "{{post.title}} - Example Blog",
+      "metaDescription": "{{post.excerpt}}",
+      "components": ["Header", "BlogPost", "Footer"]
+    }
+  },
+  "seo": {
+    "defaultTitle": "Example Blog",
+    "titleTemplate": "%s - Example Blog",
+    "defaultDescription": "A blog about web development and technology",
+    "keywords": ["web development", "technology", "programming", "tutorials"],
+    "ogImage": "/assets/images/og-image.jpg",
+    "twitterCard": "summary_large_image",
+    "twitterSite": "@example"
+  }
+}

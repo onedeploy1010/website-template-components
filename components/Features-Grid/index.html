@@ -1,0 +1,46 @@
+<!-- Features Component - Grid Layout with Icons -->
+<section class="features-grid-section">
+  <div class="features-container">
+    <!-- Section Header -->
+    <div class="features-header">
+      <h2 class="features-title">{{sectionTitle}}</h2>
+      {{#if sectionSubtitle}}
+      <p class="features-subtitle">{{sectionSubtitle}}</p>
+      {{/if}}
+    </div>
+
+    <!-- Features Grid -->
+    <div class="features-grid">
+      {{#each features}}
+      <div class="feature-card">
+        <!-- Feature Image/Icon -->
+        {{#if image}}
+        <div class="feature-image-wrapper">
+          <img
+            src="{{image}}"
+            alt="{{title}}"
+            class="feature-image"
+          />
+        </div>
+        {{/if}}
+
+        <!-- Feature Title -->
+        <h3 class="feature-title">{{title}}</h3>
+
+        <!-- Feature Description -->
+        <div class="feature-description">
+          {{#if description}}
+            {{#if (isArray description)}}
+              {{#each description}}
+              <p>{{this}}</p>
+              {{/each}}
+            {{else}}
+              <p>{{description}}</p>
+            {{/if}}
+          {{/if}}
+        </div>
+      </div>
+      {{/each}}
+    </div>
+  </div>
+</section>

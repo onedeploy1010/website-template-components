@@ -1,0 +1,43 @@
+{
+  "name": "Hero",
+  "description": "Hero section with title, subtitle and CTA buttons",
+  "variants": {
+    "default": {
+      "height": "auto",
+      "description": "Standard hero section"
+    },
+    "minimal": {
+      "height": "auto",
+      "description": "Minimal hero with gradient background"
+    },
+    "fullheight": {
+      "height": "100vh",
+      "description": "Full viewport height hero"
+    }
+  },
+  "props": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "subtitle": {
+      "type": "string",
+      "required": false
+    },
+    "backgroundImage": {
+      "type": "string",
+      "required": false,
+      "description": "URL to background image"
+    },
+    "cta": {
+      "type": "array",
+      "required": false,
+      "description": "Call-to-action buttons {text, url, style}"
+    },
+    "variant": {
+      "type": "string",
+      "default": "default",
+      "enum": ["default", "minimal", "fullheight"]
+    }
+  }
+}
